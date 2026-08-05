@@ -1,7 +1,10 @@
 node {
+    stage('Checkout') {
+        // Downloads the latest repository code into the Jenkins workspace
+        checkout scm
+    }
     stage('Build') {
         echo 'Installing dependencies and building React app...'
-        // Use 'bat' if Jenkins runs natively on Windows, or 'sh' if on Linux/Docker
         bat 'npm install'
         bat 'npm run build'
     }
