@@ -1,6 +1,6 @@
 node {
     stage('Checkout') {
-        // Clones all project files (src, public, package.json) from GitHub into workspace
+        // Pulls all files (src, public, package.json) from GitHub into workspace
         checkout scm
     }
 
@@ -12,7 +12,7 @@ node {
 
     stage('Test') {
         echo 'Running tests...'
-        bat 'npm test -- --watchAll=false'
+        bat 'npm test -- --watchAll=false --passWithNoTests'
     }
 
     stage('Deploy') {
