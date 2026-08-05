@@ -1,22 +1,59 @@
-node {
-    stage('Checkout') {
-        // Pulls all files (src, public, package.json) from GitHub into workspace
-        checkout scm
+pipeline {
+    agent any
+
+    tools {
+        nodejs 'NodeJS'
     }
 
-    stage('Build') {
-        echo 'Installing dependencies and building React app...'
-        bat 'npm install'
-        bat 'npm run build'
+    options {
+        timestamps()
     }
 
-    stage('Test') {
-        echo 'Running tests...'
-        bat 'npm test -- --watchAll=false --passWithNoTests'
+    stages {
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                bat 'npm ci'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                bat 'npm run build'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                bat 'set CI=true && npm test -- --watchAll=false'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                archiveArtifacts artifacts: 'build/**', fingerprint: true
+                echo 'Build artifacts archived successfully.'
+            }
+        }
     }
 
-    stage('Deploy') {
-        echo 'Deploying application...'
-        echo 'App built successfully and ready for deployment!'
+    post {
+        success {
+            echo 'CI/CD Pipeline completed successfully.'
+        }
+
+        failure {
+            echo 'Pipeline failed.'
+        }
+
+        always {
+            cleanWs()
+        }
     }
 }
