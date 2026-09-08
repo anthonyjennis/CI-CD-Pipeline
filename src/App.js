@@ -18,6 +18,10 @@ function App() {
           Learn React
         </a>
       </header>
+      <div className="webhook-status">
+        <span className="webhook-dot" />
+        <span>Webhook received</span>
+      </div>
     </div>
   );
 }
